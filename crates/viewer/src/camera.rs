@@ -27,7 +27,7 @@ impl OrbitCamera {
     pub fn new(width: u32, height: u32, init_pos: Vec3) -> Self {
         let target = Vec3::ZERO;
         let radius = init_pos.length();
-        let look_at_matrix = Mat4::look_at_rh(init_pos, target, Vec3::Z);
+        let look_at_matrix = glam::camera::rh::view::look_at_mat4(init_pos, target, Vec3::Z);
         let orientation = Quat::from_mat4(&look_at_matrix).inverse();
         Self {
             projection: Projection::Orthographic,
@@ -78,7 +78,7 @@ impl OrbitCamera {
 
         let (proj, effective_radius) = match self.projection {
             Projection::Orthographic => {
-                let proj = Mat4::orthographic_rh(
+                let proj = glam::camera::rh::proj::directx::orthographic(
                     -50.0 * self.zoom_factor * self.aspect_ratio,
                     50.0 * self.zoom_factor * self.aspect_ratio,
                     -50.0 * self.zoom_factor,
@@ -89,7 +89,7 @@ impl OrbitCamera {
                 (proj, self.radius)
             },
             Projection::Perspective => {
-                let proj = Mat4::perspective_rh(
+                let proj = glam::camera::rh::proj::directx::perspective(
                     std::f32::consts::PI / 2.0,
                     self.aspect_ratio,
                     1.0,

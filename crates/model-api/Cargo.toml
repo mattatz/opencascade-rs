@@ -5,4 +5,4 @@ edition = "2021"
 
 [dependencies]
 wit-bindgen = "0.41"
-glam = { version = "0.24", features = ["bytemuck"] }
+glam = { version = "0.34", features = ["bytemuck"] }

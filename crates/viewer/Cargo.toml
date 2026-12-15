@@ -8,7 +8,7 @@ anyhow = "1"
 bytemuck = { version = "1", features = ["derive"] }
 clap = { version = "4", features = ["derive"] }
 examples = { path = "../../examples", default-features = false }
-glam = { version = "0.24", features = ["bytemuck"] }
+glam = { version = "0.34", features = ["bytemuck"] }
 kicad-parser = { path = "../kicad-parser" }
 notify = "6"
 opencascade = { version = "0.2", path = "../opencascade", default-features = false }

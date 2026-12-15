@@ -11,7 +11,7 @@ repository = "https://github.com/bschwind/opencascade-rs"
 cxx = "1"
 occt-interop = { path = "../interop", features = ["glam"] }
 opencascade-sys = { version = "0.2", path = "../opencascade-sys" }
-glam = { version = "0.24", features = ["bytemuck", "serde"] }
+glam = { version = "0.34", features = ["bytemuck", "serde"] }
 kicad-parser = { path = "../kicad-parser" }
 thiserror = "1"
 serde = { version = "1.0", features = ["derive"] }
