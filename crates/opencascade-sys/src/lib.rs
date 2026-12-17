@@ -192,7 +192,6 @@ pub mod ffi {
             run_parallel: bool,
             warnings: &mut String,
         ) -> Result<UniquePtr<TopoDS_Shape>>;
-        pub fn Size(self: &TopTools_ListOfShape) -> i32;
 
         #[cxx_name = "list_to_vector"]
         pub fn shape_list_to_vector(

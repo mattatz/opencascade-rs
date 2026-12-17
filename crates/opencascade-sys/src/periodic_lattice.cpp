@@ -33,7 +33,6 @@
 #include <BRepBndLib.hxx>
 #include <BRepCheck.hxx>
 #include <BRepCheck_Analyzer.hxx>
-#include <BRepCheck_ListIteratorOfListOfStatus.hxx>
 #include <BRepCheck_Result.hxx>
 #include <BRepClass3d.hxx>
 #include <BRepClass3d_SolidClassifier.hxx>
@@ -47,6 +46,7 @@
 #include <Bnd_Box.hxx>
 #include <Geom2dAPI_Interpolate.hxx>
 #include <Geom2dConvert.hxx>
+#include <TColStd_Array1OfInteger.hxx>
 #include <TColStd_HArray1OfReal.hxx>
 #include <TColgp_HArray1OfPnt2d.hxx>
 #include <Geom2d_BSplineCurve.hxx>
@@ -3302,7 +3302,7 @@ std::unique_ptr<TopoDS_Shape> clip_periodic_cells_displaced(
     shape = assembler.assemble(list, &body, keep_outside, rep);
   } catch (const Standard_Failure &e) {
     std::ostringstream msg;
-    msg << "displaced periodic clip: " << e.DynamicType()->Name() << ": "
+    msg << "displaced periodic clip: " << e.ExceptionType() << ": "
         << (e.GetMessageString() ? e.GetMessageString() : "") << " | " << rep;
     throw std::runtime_error(msg.str());
   }
@@ -3404,7 +3404,7 @@ rust::String brep_check_report(const TopoDS_Shape &shape) {
     }
     bool bad = false;
     std::ostringstream statuses;
-    for (BRepCheck_ListIteratorOfListOfStatus it(res->Status()); it.More(); it.Next()) {
+    for (NCollection_List<BRepCheck_Status>::Iterator it(res->Status()); it.More(); it.Next()) {
       if (it.Value() != BRepCheck_NoError) {
         bad = true;
         BRepCheck::Print(it.Value(), statuses);
@@ -3412,7 +3412,7 @@ rust::String brep_check_report(const TopoDS_Shape &shape) {
     }
     // Statuses in the context of ancestors (edge in face, wire in face...).
     for (res->InitContextIterator(); res->MoreShapeInContext(); res->NextShapeInContext()) {
-      for (BRepCheck_ListIteratorOfListOfStatus it(res->StatusOnShape()); it.More(); it.Next()) {
+      for (NCollection_List<BRepCheck_Status>::Iterator it(res->StatusOnShape()); it.More(); it.Next()) {
         if (it.Value() != BRepCheck_NoError) {
           bad = true;
           statuses << "[in " << TopAbs::ShapeTypeToString(res->ContextualShape().ShapeType()) << "] ";

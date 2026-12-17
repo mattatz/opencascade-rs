@@ -1,7 +1,7 @@
 /// Minimum compatible version of OpenCASCADE library (major, minor)
 ///
 /// Pre-installed OpenCASCADE library will be checked for compatibility using semver rules.
-const OCCT_VERSION: (u8, u8) = (7, 9);
+const OCCT_VERSION: (u8, u8) = (8, 0);
 
 /// The list of used OpenCASCADE libraries which needs to be linked with.
 const OCCT_LIBS: &[&str] = &[
@@ -83,7 +83,10 @@ fn main() {
 
     build
         .cpp(true)
-        .flag_if_supported("-std=c++11")
+        .std("c++17")
+        // The bindings still use the `TopTools_*` / `TColgp_*` collection aliases,
+        // which OCCT 8 ships as deprecated compatibility headers.
+        .define("OCCT_NO_DEPRECATED", None)
         .define("_USE_MATH_DEFINES", "TRUE")
         .include(occt_config.include_dir)
         .include("include")

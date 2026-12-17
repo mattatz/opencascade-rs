@@ -31,8 +31,10 @@ pub fn build_occt_shared() {
 
 fn build_occt_with_type(library_type: &str) {
     let mut cfg = cmake::Config::new(Path::new(env!("OCCT_SRC_DIR")));
-    cfg.define("BUILD_PATCH", Path::new(env!("OCCT_PATCH_DIR")))
-        .define("BUILD_LIBRARY_TYPE", library_type)
+    cfg.define("BUILD_LIBRARY_TYPE", library_type)
+        // The toolkits that data exchange needs (TKService, TKV3d) are still
+        // built as dependencies.
+        .define("BUILD_MODULE_Visualization", "FALSE")
         .define("BUILD_MODULE_Draw", "FALSE")
         .define("USE_D3D", "FALSE")
         .define("USE_DRACO", "FALSE")

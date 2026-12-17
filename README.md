@@ -39,7 +39,7 @@ There are other benefits:
 
 * Rust Toolchain (https://rustup.rs/)
 * CMake (https://cmake.org/)
-* A C++ compiler with C++11 support
+* A C++ compiler with C++17 support
 
 ## Building
 

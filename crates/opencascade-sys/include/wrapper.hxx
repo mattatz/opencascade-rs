@@ -110,6 +110,8 @@
 #include <StlAPI_Writer.hxx>
 #include <TColgp_Array1OfDir.hxx>
 #include <TColgp_Array1OfPnt.hxx>
+#include <TColgp_Array1OfPnt2d.hxx>
+#include <TColgp_Array2OfPnt.hxx>
 #include <TColgp_HArray1OfPnt.hxx>
 #include <TColStd_Array1OfReal.hxx>
 #include <TColStd_Array1OfInteger.hxx>
@@ -118,6 +120,9 @@
 #include <TopAbs_ShapeEnum.hxx>
 #include <TopExp_Explorer.hxx>
 #include <TopTools_HSequenceOfShape.hxx>
+#include <TopTools_IndexedDataMapOfShapeListOfShape.hxx>
+#include <TopTools_IndexedMapOfShape.hxx>
+#include <TopTools_ListOfShape.hxx>
 #include <TopoDS.hxx>
 #include <TopoDS_Edge.hxx>
 #include <TopoDS_Face.hxx>
@@ -137,12 +142,9 @@
 
 // Make `Result`-returning cxx bindings catch OpenCASCADE exceptions.
 //
-// cxx's default `trycatch` only catches `std::exception`, but OCCT's
-// `Standard_Failure` derives from `Standard_Transient`, not `std::exception`, so
-// an OCCT raise (e.g. an impossible `BRepFilletAPI_MakeFillet::Build`) would
-// escape uncaught and abort the process via std::terminate. Defining our own
-// `trycatch` overload disables cxx's SFINAE default and lets every Result-typed
-// binding surface OCCT failures as a normal Rust `Err`.
+// Since OCCT 8 `Standard_Failure` derives from `std::exception`, so cxx's default
+// `trycatch` would catch it too. This overload only replaces an empty OCCT
+// message with a readable one.
 namespace rust {
 namespace behavior {
 template <typename Try, typename Fail>
