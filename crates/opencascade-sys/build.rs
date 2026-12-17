@@ -81,6 +81,12 @@ fn main() {
         build.include(current.parent().unwrap());
     }
 
+    if is_windows {
+        // `windows.h` defines `min` and `max` as macros, which break the
+        // `std::min` / `std::max` in the headers of OCCT 8.
+        build.define("NOMINMAX", None);
+    }
+
     build
         .cpp(true)
         .std("c++17")
